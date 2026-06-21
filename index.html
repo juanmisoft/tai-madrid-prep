@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma interactiva de preparación para la oposición de Técnico/a Auxiliar TIC (TAI) del Ayuntamiento de Madrid con exámenes reales corregidos.">
+    <title>TAI Madrid Prep - Oposición Técnico/a Auxiliar TIC</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span class="logo-text">TAI<span>Madrid</span></span>
+                </div>
+                <button class="close-sidebar" id="close-sidebar-btn" aria-label="Cerrar menú">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Panel de Progreso</span>
+                </a>
+                <a href="#teoria" class="nav-link" data-section="teoria">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Parte Teórica</span>
+                </a>
+                <a href="#practica" class="nav-link" data-section="practica">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Parte Práctica</span>
+                </a>
+                <a href="#study" class="nav-link" data-section="study">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Temario de Examen</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <span class="theme-label"><i class="fa-solid fa-moon"></i> Modo Oscuro</span>
+                    <label class="switch">
+                        <input type="checkbox" id="dark-mode-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Mobile Bar -->
+            <header class="top-bar">
+                <button class="menu-toggle" id="menu-toggle-btn" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="top-title">TAI Madrid Prep</div>
+                <div class="user-badge">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="user-display-name">Aspirante</span>
+                </div>
+            </header>
+
+            <div class="content-container">
+                
+                <!-- SECTION: Dashboard -->
+                <section id="dashboard-section" class="app-section active">
+                    <div class="section-header">
+                        <h1>Panel de Progreso</h1>
+                        <p class="section-subtitle">Realiza el seguimiento de tu preparación para las oposiciones TAI.</p>
+                    </div>
+
+                    <!-- Welcome Card -->
+                    <div class="welcome-card">
+                        <div class="welcome-text">
+                            <h2>¡Hola de nuevo, Aspirante!</h2>
+                            <p>Tienes a tu disposición <strong>613 preguntas reales</strong> de convocatorias oficiales de los últimos años. Entrena con simulacros bajo condiciones reales y haz un seguimiento de tus calificaciones.</p>
+                        </div>
+                        <div class="welcome-img">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-blue"><i class="fa-solid fa-clipboard-question"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stats-total-tests">0</span>
+                                <span class="stat-label">Tests Realizados</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-green"><i class="fa-solid fa-award"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stats-avg-score">0.00</span>
+                                <span class="stat-label">Nota Media Global</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-purple"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stats-success-rate">0%</span>
+                                <span class="stat-label">Tasa de Aciertos</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-yellow"><i class="fa-solid fa-clock"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stats-study-time">0m</span>
+                                <span class="stat-label">Tiempo Practicado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Dashboard Split Layout -->
+                    <div class="dashboard-layout">
+                        <!-- Left Pane: Subject Strengths & Recent History -->
+                        <div class="dashboard-main">
+                            <!-- Topic Breakdown Card -->
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-sliders"></i> Rendimiento por Temas</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="progress-item">
+                                        <div class="progress-details">
+                                            <span class="progress-name">Grupo I: Legislación y Régimen Local (Temas 1-10)</span>
+                                            <span class="progress-perc" id="g1-perc">0%</span>
+                                        </div>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar bg-blue" id="g1-bar" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-item">
+                                        <div class="progress-details">
+                                            <span class="progress-name">Grupo II: Informática, Redes y Sistemas (Temas 11-40)</span>
+                                            <span class="progress-perc" id="g2-perc">0%</span>
+                                        </div>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar bg-teal" id="g2-bar" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- History Table Card -->
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-history"></i> Historial de Intentos</h3>
+                                    <button class="btn btn-secondary btn-sm" id="clear-history-btn">
+                                        <i class="fa-solid fa-trash-can"></i> Limpiar
+                                    </button>
+                                </div>
+                                <div class="card-body" style="padding: 0;">
+                                    <div class="table-responsive">
+                                        <table class="history-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Fecha</th>
+                                                    <th>Examen / Tipo</th>
+                                                    <th>Aciertos/Fallos</th>
+                                                    <th>Puntuación</th>
+                                                    <th>Resultado</th>
+                                                    <th>Acción</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="history-table-body">
+                                                <tr>
+                                                    <td colspan="6" class="no-data">No has realizado ningún test todavía. ¡Empieza hoy mismo!</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Pane: Shortcuts & Quick Start -->
+                        <div class="dashboard-aside">
+                            <div class="dashboard-card start-card">
+                                <h3>¿Qué quieres practicar hoy?</h3>
+                                <p>Selecciona una opción para empezar a entrenar.</p>
+                                <div class="quick-links">
+                                    <button class="btn btn-primary" onclick="window.location.hash = '#teoria';">
+                                        <i class="fa-solid fa-book"></i> Test Teórico
+                                    </button>
+                                    <button class="btn btn-accent" onclick="window.location.hash = '#practica';">
+                                        <i class="fa-solid fa-code"></i> Caso Práctico
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-card info-card">
+                                <h3><i class="fa-solid fa-circle-info"></i> Reglas de Puntuación</h3>
+                                <ul class="rules-list">
+                                    <li><i class="fa-solid fa-check text-green"></i> <strong>Aciertos:</strong> Suman puntos.</li>
+                                    <li><i class="fa-solid fa-circle-exclamation text-yellow"></i> <strong>Blancos:</strong> No valoran (0).</li>
+                                    <li><i class="fa-solid fa-xmark text-red"></i> <strong>Fallos:</strong> Restan <strong>1/3</strong> del valor de una pregunta correcta.</li>
+                                    <li><i class="fa-solid fa-circle-info text-blue"></i> <strong>Aprobado:</strong> Mínimo <strong>5.00 puntos sobre 10</strong> en cada sección.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: Teoría (Examen Teórico) -->
+                <section id="teoria-section" class="app-section">
+                    <div class="section-header">
+                        <h1>Generación de Test Teóricos</h1>
+                        <p class="section-subtitle">Practica con simulacros completos de examen o genera tests personalizados.</p>
+                    </div>
+
+                    <div class="cards-container">
+                        <!-- Simulacro Oficial Card -->
+                        <div class="setup-card featured">
+                            <div class="setup-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <h2>Simulacro Teórico Oficial</h2>
+                            <p>90 preguntas aleatorias de los temas oficiales (Grupo I y II) con un límite de tiempo real de 90 minutos. Ideal para medir tu nivel real en la oposición.</p>
+                            <div class="card-features">
+                                <span><i class="fa-solid fa-list-ol"></i> 90 preguntas</span>
+                                <span><i class="fa-solid fa-stopwatch"></i> 90 minutos</span>
+                                <span><i class="fa-solid fa-scale-balanced"></i> Penalización 1/3</span>
+                            </div>
+                            <button class="btn btn-primary btn-block" id="start-official-teoria-btn">
+                                <i class="fa-solid fa-play"></i> Iniciar Simulacro Oficial
+                            </button>
+                        </div>
+
+                        <!-- Personalizado Card -->
+                        <div class="setup-card">
+                            <div class="setup-icon"><i class="fa-solid fa-sliders"></i></div>
+                            <h2>Test Teórico Personalizado</h2>
+                            <p>Elige el número de preguntas, las convocatorias específicas y los grupos de temas que deseas practicar.</p>
+                            
+                            <form id="custom-teoria-form" class="custom-form">
+                                <div class="form-group">
+                                    <label for="teoria-num-questions">Número de preguntas:</label>
+                                    <select id="teoria-num-questions">
+                                        <option value="10">10 preguntas</option>
+                                        <option value="20">20 preguntas</option>
+                                        <option value="50">50 preguntas</option>
+                                        <option value="90" selected>90 preguntas (Simulacro)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Grupos del Temario:</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="teoria-group1" checked>
+                                            <span>Grupo I (Legislación - Temas 1-10)</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="teoria-group2" checked>
+                                            <span>Grupo II (Informática - Temas 11-40)</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Convocatorias de origen:</label>
+                                    <div class="checkbox-grid" id="teoria-years-grid">
+                                        <!-- Will be filled by JS -->
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="teoria-timed" checked>
+                                        <span>Activar temporizador (1 minuto por pregunta)</span>
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-accent btn-block">
+                                    <i class="fa-solid fa-square-poll-horizontal"></i> Generar Test Personalizado
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: Práctica (Examen Práctico) -->
+                <section id="practica-section" class="app-section">
+                    <div class="section-header">
+                        <h1>Preguntas Tipo Prácticas</h1>
+                        <p class="section-subtitle">Realiza supuestos prácticos reales de las bases puntuados de 0 a 10 con penalización.</p>
+                    </div>
+
+                    <div class="info-banner">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <div>
+                            <strong>Sobre la Parte Práctica:</strong> Consta de un supuesto práctico inicial (caso real de TI) sobre el cual se articulan 30 preguntas de opción múltiple con un tiempo límite de 60 minutos. La puntuación mínima requerida es 5.00 puntos.
+                        </div>
+                    </div>
+
+                    <div class="practical-list" id="practical-exams-container">
+                        <!-- Practical Exam Cards generated dynamically by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- SECTION: Temario de Referencia (Study Mode) -->
+                <section id="study-section" class="app-section">
+                    <div class="section-header">
+                        <h1>Temario Oficial de la Oposición</h1>
+                        <p class="section-subtitle">Estructura del programa del Ayuntamiento de Madrid y listado de preguntas por temas.</p>
+                    </div>
+
+                    <div class="temario-tabs">
+                        <button class="tab-btn active" data-tab="g1-temas">Grupo I (Temas 1-10)</button>
+                        <button class="tab-btn" data-tab="g2-temas">Grupo II (Temas 11-40)</button>
+                    </div>
+
+                    <div class="temario-content">
+                        <!-- Group I List -->
+                        <div class="temario-pane active" id="g1-temas-pane">
+                            <div class="study-grid" id="g1-study-list">
+                                <!-- Will be loaded by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Group II List -->
+                        <div class="temario-pane" id="g2-temas-pane">
+                            <div class="study-grid" id="g2-study-list">
+                                <!-- Will be loaded by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: Active Exam Interface -->
+                <section id="exam-active-section" class="app-section no-padding">
+                    <!-- Exam Header (Sticky top) -->
+                    <div class="exam-header-bar">
+                        <div class="exam-title-info">
+                            <span class="exam-badge" id="active-exam-type-badge">Teoría</span>
+                            <h2 id="active-exam-title">Simulacro Oficial Teórico</h2>
+                        </div>
+                        <div class="exam-timer-wrapper">
+                            <div class="timer-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="timer-time" id="exam-timer">90:00</div>
+                        </div>
+                        <div class="exam-header-actions">
+                            <button class="btn btn-accent" id="finish-exam-top-btn">
+                                <i class="fa-solid fa-circle-check"></i> Finalizar Examen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Split Layout: Question View + Sidebar Grid -->
+                    <div class="exam-body-layout">
+                        <!-- Left Side: Case Description (if practical) & Question Card -->
+                        <div class="exam-main-panel">
+                            <!-- Practical Case banner (displayed only for practical exams) -->
+                            <div class="case-card" id="exam-case-card" style="display: none;">
+                                <div class="case-header">
+                                    <h3><i class="fa-solid fa-file-invoice"></i> Supuesto Práctico / Caso de Estudio</h3>
+                                    <button class="btn btn-secondary btn-sm" id="toggle-case-btn">Ocultar Caso</button>
+                                </div>
+                                <div class="case-body" id="exam-case-text">
+                                    <!-- Dynamic text of the case study -->
+                                </div>
+                            </div>
+
+                            <!-- Question Card -->
+                            <div class="question-container">
+                                <div class="question-meta">
+                                    <span class="question-number">Pregunta <span id="current-question-index-display">1</span> de <span id="total-questions-display">90</span></span>
+                                    <span class="question-source-badge" id="question-source-text">2024_teorico</span>
+                                </div>
+                                <h3 class="question-text" id="question-body-text">Pregunta de prueba...</h3>
+                                
+                                <div class="options-list">
+                                    <button class="option-btn" data-option="A" id="opt-a-btn">
+                                        <span class="opt-letter">A</span>
+                                        <div class="opt-text" id="opt-a-text">Opción A de prueba</div>
+                                    </button>
+                                    <button class="option-btn" data-option="B" id="opt-b-btn">
+                                        <span class="opt-letter">B</span>
+                                        <div class="opt-text" id="opt-b-text">Opción B de prueba</div>
+                                    </button>
+                                    <button class="option-btn" data-option="C" id="opt-c-btn">
+                                        <span class="opt-letter">C</span>
+                                        <div class="opt-text" id="opt-c-text">Opción C de prueba</div>
+                                    </button>
+                                </div>
+
+                                <div class="question-actions">
+                                    <button class="btn btn-secondary" id="prev-question-btn">
+                                        <i class="fa-solid fa-chevron-left"></i> Anterior
+                                    </button>
+                                    <button class="btn btn-outline" id="flag-doubt-btn">
+                                        <i class="fa-solid fa-flag"></i> Marcar Duda
+                                    </button>
+                                    <button class="btn btn-secondary" id="next-question-btn">
+                                        Siguiente <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="clear-selection-wrapper">
+                                    <button class="btn btn-link btn-sm" id="clear-selection-btn">
+                                        <i class="fa-solid fa-eraser"></i> Borrar respuesta seleccionada
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Sidebar Navigation Grid -->
+                        <aside class="exam-sidebar">
+                            <h3>Navegación de Preguntas</h3>
+                            <div class="sidebar-info-legend">
+                                <span class="legend-item"><span class="dot answered"></span> Respondida</span>
+                                <span class="legend-item"><span class="dot doubt"></span> Duda</span>
+                                <span class="legend-item"><span class="dot current"></span> Actual</span>
+                            </div>
+                            <div class="questions-grid" id="questions-nav-grid">
+                                <!-- Will be loaded by JS -->
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- SECTION: Review Screen -->
+                <section id="review-section" class="app-section">
+                    <div class="section-header">
+                        <h1>Resultados del Examen</h1>
+                        <p class="section-subtitle">Revisa tu puntuación, aciertos, fallos y repasa las preguntas falladas.</p>
+                    </div>
+
+                    <!-- Score Card Grid -->
+                    <div class="results-score-card">
+                        <div class="results-main">
+                            <div class="score-circle-wrapper">
+                                <div class="score-circle" id="review-score-circle">
+                                    <span class="score-num" id="review-score-val">0.0</span>
+                                    <span class="score-total">/ 10</span>
+                                </div>
+                                <div class="score-status" id="review-pass-status">SUSPENSO</div>
+                            </div>
+                            <div class="score-details-list">
+                                <div class="score-detail-item">
+                                    <span class="detail-label">Aciertos:</span>
+                                    <span class="detail-val text-green" id="review-correct-count">0</span>
+                                </div>
+                                <div class="score-detail-item">
+                                    <span class="detail-label">Fallos (Penalizan):</span>
+                                    <span class="detail-val text-red" id="review-incorrect-count">0</span>
+                                </div>
+                                <div class="score-detail-item">
+                                    <span class="detail-label">En blanco:</span>
+                                    <span class="detail-val text-grey" id="review-blank-count">0</span>
+                                </div>
+                                <div class="score-detail-item">
+                                    <span class="detail-label">Tiempo empleado:</span>
+                                    <span class="detail-val" id="review-time-spent">00:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="results-chart-box">
+                            <h3>Rendimiento por Grupos</h3>
+                            <div class="performance-bar-review">
+                                <div class="perf-bar-label">Grupo I (Legislación):</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bg-blue" id="review-g1-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="perf-bar-val" id="review-g1-text">0%</span>
+                            </div>
+                            <div class="performance-bar-review">
+                                <div class="perf-bar-label">Grupo II (Informática):</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bg-teal" id="review-g2-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="perf-bar-val" id="review-g2-text">0%</span>
+                            </div>
+                            <div class="review-actions-bar">
+                                <button class="btn btn-primary" id="retry-incorrect-btn">
+                                    <i class="fa-solid fa-rotate-right"></i> Reintentar Preguntas Falladas
+                                </button>
+                                <button class="btn btn-secondary" onclick="window.location.hash = '#dashboard';">
+                                    <i class="fa-solid fa-house"></i> Ir al Panel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question-by-Question Review List -->
+                    <div class="review-questions-header">
+                        <h2>Detalle de Corrección</h2>
+                        <div class="filter-review-buttons">
+                            <button class="btn btn-secondary active" data-filter="all">Todas</button>
+                            <button class="btn btn-secondary" data-filter="correct">Aciertos</button>
+                            <button class="btn btn-secondary" data-filter="incorrect">Fallos</button>
+                            <button class="btn btn-secondary" data-filter="blank">En Blanco</button>
+                        </div>
+                    </div>
+
+                    <div class="review-questions-list" id="review-questions-container">
+                        <!-- Questions will be displayed here dynamically with color highlights, correct options, and selections -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Cargando examen...</p>
+    </div>
+
+    <!-- Consolidated database of questions -->
+    <script src="questions.js"></script>
+    <!-- Core Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

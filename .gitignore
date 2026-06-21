@@ -1,0 +1,13 @@
+# Ignore local PDF documents and database sources
+*.pdf
+2024_teorico
+
+# IDEs and OS metadata
+.vscode/
+.DS_Store
+
+# Temporary scratch folders and python virtual environments
+.venv/
+venv/
+__pycache__/
+*.log
